@@ -52,7 +52,11 @@ export default {
       this.$store.dispatch('app/toggleSideBar')
     },
     async logout() {
-      await this.$store.dispatch('user/logout')
+      try {
+        await this.$store.dispatch('user/logout')
+      } catch (error) {
+        this.$message.error(error.message || 'Logout failed')
+      }
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     }
   }

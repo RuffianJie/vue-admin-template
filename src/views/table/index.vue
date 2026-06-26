@@ -72,6 +72,8 @@ export default {
       getList().then(response => {
         this.list = response.data.items
         this.listLoading = false
+      }).catch(() => {
+        this.listLoading = false
       })
     }
   }
