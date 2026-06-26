@@ -64,6 +64,8 @@ service.interceptors.response.use(
           store.dispatch('user/resetToken').then(() => {
             location.reload()
           })
+        }).catch(() => {
+          // user clicked Cancel — stay on current page
         })
       }
       return Promise.reject(new Error(res.message || 'Error'))

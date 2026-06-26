@@ -112,7 +112,8 @@ export default {
           this.$store.dispatch('user/login', this.loginForm).then(() => {
             this.$router.push({ path: this.redirect || '/' })
             this.loading = false
-          }).catch(() => {
+          }).catch((error) => {
+            this.$message.error(error.message || 'Login failed, please try again')
             this.loading = false
           })
         } else {
