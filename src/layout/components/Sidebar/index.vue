@@ -28,7 +28,8 @@ export default {
   components: { SidebarItem, Logo },
   computed: {
     ...mapGetters([
-      'sidebar'
+      'sidebar',
+      'sidebarLogo'
     ]),
     routes() {
       return this.$router.options.routes
@@ -43,7 +44,7 @@ export default {
       return path
     },
     showLogo() {
-      return this.$store.state.settings.sidebarLogo
+      return this.sidebarLogo
     },
     variables() {
       return variables

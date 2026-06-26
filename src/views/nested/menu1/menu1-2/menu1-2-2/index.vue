@@ -1,5 +1,11 @@
-<template functional>
-  <div style="padding:30px;">
-    <el-alert :closable="false" title="menu 1-2-2" type="warning" />
-  </div>
+<template>
+  <nested-page title="menu 1-2-2" type="warning" />
 </template>
+
+<script>
+import NestedPage from '@/components/NestedPage'
+
+export default {
+  components: { NestedPage }
+}
+</script>
